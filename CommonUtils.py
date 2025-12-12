@@ -55,7 +55,7 @@ def file_open(extension):
     f = open(file_path)
     lines = f.readlines()
     f.close()
-    return lines
+    return lines, file_path
 
 
 def extract_cell_param():

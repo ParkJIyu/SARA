@@ -45,6 +45,9 @@ p_scope = d['p_scope']
 OV.SetVar('SARA_plugin_path', p_path)
 
 from PluginTools import PluginTools as PT
+from AutoRUtils import *
+from CommonUtils import *
+from DDOptUtils import * 
 
 class SARA(PT):
     def __init__(self):
@@ -65,6 +68,22 @@ class SARA(PT):
             self.setup_gui()
         self.ignore_qpeaks = 'false'
         self.UNIT_CELL = extract_cell_param()
+
+        # Add Ref
+        cif_file, cif_path = file_open('.cif')
+        ref_txt = 'REM SARA Reference: SARA, Semi-AutoRefinement Assitant'
+        Flag = True
+        for line in cif_file:
+            if 'REM SARA Reference' in line:
+                Flag = False
+        if Flag:
+            cif_file.append(ref_txt)
+            with open(cif_path, 'w') as file:
+                for line in cif_file:
+                    file.write(line)
+
+    
+
 
     def set_Z_prime_variable(self, Z_prime): 
         varname = 'sara.sara.z_prime'
@@ -141,7 +160,7 @@ class SARA(PT):
 
         # First refinement process.
         refine_and_update_weight('0.1,0.1')
-        lines = file_open('.lst')
+        lines, _ = file_open('.lst')
         NPD_atoms = check_NPD_atoms(lines)
         check_exti(lines)
 
@@ -160,7 +179,7 @@ class SARA(PT):
             OV.SetParam('snum.refinement.refine_extinction', 0)
             OV.SetParam('snum.refinement.refine_extinction_tickbox', False)
             refine_and_update_weight('0.1,0.1')
-            lines = file_open('.lst')
+            lines, _ = file_open('.lst')
             NPD_atoms = check_NPD_atoms(lines)
             check_exti(lines)
 
