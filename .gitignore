@@ -1,0 +1,6 @@
+h3-*-extras.htm
+*_crystal_data.htm
+__pycache__/
+*.phil
+auto_refinement_gui.py
+def.txt

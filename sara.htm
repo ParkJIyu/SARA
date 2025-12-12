@@ -1,0 +1,107 @@
+
+<!-- #include tool-top gui/blocks/tool-top.htm;image=#image;onclick=#onclick;1; -->
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=SARA_1; help_ext=SARA_1;1; -->
+  <td ALIGN='left' width='100%'>
+    <b>Welcome to your new Plugin: SARA</b>
+  </td>
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=SARA_2; help_ext=SARA_2;1; -->
+  <td ALIGN='left' width='100%'>
+    <b><a href="spy.SARA.auto_refinement()">Start Refinement</a>
+    
+  </td>
+  
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=SARA_2; help_ext=SARA_2;1; -->
+  <td align='left' width='10%'><b>Z'</b></td>
+    $+
+      html.Snippet("gui/snippets/input-spin-td",
+      "name=Z_PRIME",
+      "value=spy.GetParam(sara.sara.z_prime)", 
+      "max=99",
+      "min=0",
+      "onchange=spy.SARA.set_Z_prime_variable(html.GetValue(~name~))",
+      "td1=<td width='12%'>"
+      )
+    $-
+
+  <td align='middle' width="19%"><b>Chemical Formula:</b></td>
+    $+
+      html.Snippet("gui/snippets/input-text-td",
+      "name=FORMULA",
+      "value=spy.GetParam(sara.sara.formula)",
+      "onchange=spy.SARA.set_num_atoms(html.Getvalue(~name~))",
+      "td1=<td width='30%'>"
+      )
+    $-
+
+  <td align='right' width="20%"><b>Ignore Q Peaks:</b></td>
+    $+
+      html.Snippet("gui/snippets/input-checkbox-td",
+      "name=ignore_q",
+      "onclick=spy.SARA.set_ignore_qpeaks(html.GetState(~name~))",
+      "td1=<td align='left' width="4%">"
+      )
+    $-
+
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=SARA_2; help_ext=SARA_2;1; -->
+  <td ALIGN='left' width='100%'>
+    <b><a href="spy.SARA.dfix_dang_optimizer()">Start Restraint Optimization</a> 
+  </td>
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=SARA_2; help_ext=SARA_2;1; -->
+
+  <td align='left' width='50%'><b>Max optimization cycles</b></td>
+    $+
+      html.Snippet("gui/snippets/input-spin-td",
+      "name=MAX_ITER",
+      "value=spy.GetParam(sara.restraintoptimizer.max_iter)",
+      "max=99",
+      "min=1",
+      "onchange=spy.SARA.set_dd_opt_max_iter(html.GetValue(~name~))",
+      "td1=<td align="left" width="10%">"
+      )
+    $-
+
+   <td align='right' width="30%"><b>Restraint for all bonds:</b></td>
+    $+
+      html.Snippet("gui/snippets/input-checkbox-td",
+      "name=OPT_MODE",
+      "onclick=spy.SARA.set_mode(html.GetState(~name~))",
+      "td1=<td align='left' width="10%">"
+      )
+    $-  
+ 
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+<!-- #include tool-row-help gui/blocks/tool-row-help.htm;name=AutoRefinement_2; help_ext=AutoRefinement_2;1; -->
+  $+
+    html.Snippet(GetVar(default_link),
+    "value=select folder",
+    "name=SELECT_DIR",
+    "onclick=spy.SARA.set_data_dir()",
+    "td1=<td width='30%'>"
+    )
+  $-
+
+  $+
+    html.Snippet("gui/snippets/input-text-td",
+    "name=DATA_DIR",
+    "value=spy.GetParam(sara.restraintoptimizer.data_dir)",
+    "td1=<td width='70%'>"
+    )
+  $-
+<!-- #include row_table_off gui/blocks/row_table_off.htm;1; -->
+
+
+
+
+<!-- #include h3-SARA-extras $GetVar(SARA_plugin_path)\h3-SARA-extras.htm;gui\blocks\tool-h3-off.htm;image=h3-SARA_extras;onclick=;colspan=1;2; -->
+
+<!-- #include tool-footer gui/blocks/tool-footer.htm;colspan=2;1; -->
