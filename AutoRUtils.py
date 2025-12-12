@@ -89,35 +89,41 @@ def refine_and_update_weight(init_weight='0.1,0.1'):
             OV.runCommands(f'updatewght {sugg[0]} {sugg[1]}')
             OV.runCommands('refine')    
 
-def omit_angle(statistic_type, threshold,UNIT_CELL):
-    cutoff_angle = 2 * resolution_cutoff(UNIT_CELL)
+def omit_angle(statistic_type, threshold, UNIT_CELL, previous_angle=None, step=2, max_omit=10):
+    if previous_angle is not None:
+        cutoff_angle = previous_angle
+    else:
+        cutoff_angle = 2 * resolution_cutoff(UNIT_CELL)
     max_omit = 10
     cnt = 0
-    step = 2
-    while True:
+    min_angle = 48.5
+    while check_statistic()[statistic_type] > threshold:
         if cnt == max_omit:
             break 
         cnt += 1
-        previous_cutoff_angle = cutoff_angle
         cutoff_angle -= step
+        if cutoff_angle < min_angle:
+            cutoff_angle = min_angle
         OV.runCommands(f'OMIT -3 {cutoff_angle}')
         refine_and_update_weight()
         new_statistic = check_statistic()[statistic_type]
         if new_statistic < threshold:
-            for i in range(step-1):
-                previous_cutoff_angle += 1
-                OV.runCommands(f'OMIT -3 {previous_cutoff_angle}')
-                cnt += 1
+            while True:
+                cutoff_angle -= 1
+                if cutoff_angle < min_angle:
+                    cutoff_angle = min_angle
+                OV.runCommands(f'OMIT -3 {cutoff_angle}')
                 refine_and_update_weight()
+                previous_statistic = new_statistic
                 new_statistic = check_statistic()[statistic_type]
-                if new_statistic > threshold:
-                    previous_cutoff_angle -= 1
-                    OV.runCommands(f'OMIT -3 {previous_cutoff_angle}')
-                    cnt += 1
+                if previous_statistic < new_statistic:
+                    cutoff_angle += 1
+                    OV.runCommands(f'OMIT -3 {cutoff_angle}')
                     refine_and_update_weight()
-                    return
-                else:
-                    return
+                    return cutoff_angle
+    return cutoff_angle
+
+            
             
 
 def resolution_cutoff(UNIT_CELL):
