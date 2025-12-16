@@ -166,12 +166,13 @@ class SARA(PT):
 
         # Check statistics. If goof > 1.2, OMIT low resolution part.
         statistic = check_statistic()
+        cutoff_angle = 2*resolution_cutoff(self.UNIT_CELL)
         if statistic['goof'] > 1.1:
-            omit_angle('goof', 1.1, self.UNIT_CELL) 
+            cutoff_angle = omit_angle('goof', 1.1, self.UNIT_CELL) 
 
         statistic = check_statistic()
         if statistic['wR2'] > 0.32:
-            omit_angle('wR2', 0.32, self.UNIT_CELL, cutoff_angle=cutoff_angle, step=1) 
+            omit_angle('wR2', 0.32, self.UNIT_CELL, previous_angle=cutoff_angle, step=1) 
 
         # Check statistics. If model is not improved, cancel the OMIT process.
         statistic = check_statistic()        

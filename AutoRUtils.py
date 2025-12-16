@@ -108,7 +108,8 @@ def omit_angle(statistic_type, threshold, UNIT_CELL, previous_angle=None, step=2
         refine_and_update_weight()
         new_statistic = check_statistic()[statistic_type]
         if new_statistic < threshold:
-            while True:
+            while cnt < max_omit:
+                cnt += 1
                 cutoff_angle -= 1
                 if cutoff_angle < min_angle:
                     cutoff_angle = min_angle
