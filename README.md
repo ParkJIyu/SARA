@@ -33,7 +33,7 @@ Use the Olex2 command-line interface to install the required Python packages in 
 ```
 spy.pip pandas
 spy.pip rdkit-pypi
-spy.pip beautifulsoap4
+spy.pip beautifulsoup4
 ```
 
 # 2. SARA Installtion and Setting
