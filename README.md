@@ -79,5 +79,5 @@ spy.pip beautifulsoup4
 2. In the SARA plugin, click **Select Folder** and choose the directory containing your CSV file.  
 3. Enter a value for **Max Optimization Cycles**.  
 4. Click **Start Restraint Optimization** to begin the process.
-5. <img width="1280" height="720" alt="슬라이드1" src="https://github.com/user-attachments/assets/7975c39c-b1e4-4993-b0fe-e95305604b35" />
+<img width="1280" height="720" alt="슬라이드1" src="https://github.com/user-attachments/assets/7975c39c-b1e4-4993-b0fe-e95305604b35" />
 
